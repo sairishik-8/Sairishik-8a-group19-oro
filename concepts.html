@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Core Concepts &middot; Cyber Privacy &amp; Password Vault Guide</title>
+    <meta name="description" content="Interactive explanations of zero-knowledge architecture, salted hashing, passkeys, common threats, and cryptography terms." />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-mark" href="./index.html">Vault &amp; Privacy Guide</a>
+
+        <nav class="site-nav" aria-label="Primary">
+          <a class="nav-link" href="./index.html">Overview</a>
+          <a class="nav-link" href="./audit.html">Password Audit</a>
+          <a class="nav-link" href="./concepts.html" aria-current="page">Concepts</a>
+          <a class="nav-link" href="./about.html">About</a>
+        </nav>
+
+        <div class="header-action">
+          <a class="btn btn-primary" href="./audit.html">Run Audit</a>
+        </div>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          data-menu-toggle
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          Menu
+        </button>
+      </div>
+
+      <nav class="mobile-nav" id="mobile-menu" aria-label="Mobile" data-mobile-nav>
+        <a class="nav-link" href="./index.html">Overview</a>
+        <a class="nav-link" href="./audit.html">Password Audit</a>
+        <a class="nav-link" href="./concepts.html" aria-current="page">Concepts</a>
+        <a class="nav-link" href="./about.html">About</a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="page-header">
+        <div class="container page-header-inner">
+          <p class="kicker">Core Concepts</p>
+          <h1>How modern password vaults protect your privacy.</h1>
+          <p class="lead">
+            Reveal each mechanism step by step to see what stays on your device, why unique
+            salts matter, and how passkeys resist phishing better than SMS codes.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container concepts-layout">
+          <aside class="toc-rail" aria-label="Section index">
+            <span class="toc-heading">On this page</span>
+            <a class="toc-link is-active" href="#zero-knowledge">Zero-Knowledge Sync</a>
+            <a class="toc-link" href="#salted-hashing">Plain vs. Salted Hash</a>
+            <a class="toc-link" href="#auth-flows">Passkeys vs. SMS OTP</a>
+            <a class="toc-link" href="#threat-matrix">Threat Defenses</a>
+            <a class="toc-link" href="#glossary">Plain Glossary</a>
+          </aside>
+
+          <div class="concept-article">
+            <!-- Section 1: Zero-Knowledge Step Reveal -->
+            <section class="concept-block" id="zero-knowledge" data-zk-reveal>
+              <div class="stack-sm">
+                <h2>01. Zero-Knowledge Vault Architecture</h2>
+                <p>
+                  A zero-knowledge vault encrypts your saved logins before they touch the
+                  network. Even if the cloud provider's database is copied by an attacker,
+                  it holds only locked envelopes without the key.
+                </p>
+              </div>
+
+              <div class="reveal-controls" style="margin-bottom:0;">
+                <div class="btn-group">
+                  <button class="btn btn-primary" type="button" data-zk-next>Reveal Next Stage</button>
+                  <button class="btn btn-secondary" type="button" data-zk-reset>Reset</button>
+                </div>
+                <span class="step-progress tabular" data-zk-status>Stage 1 of 3 revealed</span>
+              </div>
+
+              <div class="zk-stages">
+                <article class="zk-stage is-revealed">
+                  <span class="zk-stage-num">Stage 1 &middot; On Your Device</span>
+                  <h3>Unlocked in local memory</h3>
+                  <p>Your master passphrase derives an encryption key inside RAM. Only you can read the saved website logins.</p>
+                  <code class="zk-stage-data">mail.example.org / H4rbor-Quill-91</code>
+                </article>
+
+                <article class="zk-stage">
+                  <span class="zk-stage-num">Stage 2 &middot; Before Upload</span>
+                  <h3>Sealed into ciphertext</h3>
+                  <p>Your vault packs the entries using AES-256-GCM with a fresh random nonce before sending a single byte.</p>
+                  <code class="zk-stage-data">7e4a 91c0 b308 f21d 8aa2 4c55 …</code>
+                </article>
+
+                <article class="zk-stage">
+                  <span class="zk-stage-num">Stage 3 &middot; Cloud Server View</span>
+                  <h3>Unreadable blob only</h3>
+                  <p>The server stores and syncs the sealed package between your phone and laptop. It never receives your key.</p>
+                  <code class="zk-stage-data">Master key known by server: None</code>
+                </article>
+              </div>
+            </section>
+
+            <!-- Section 2: Salted vs Unsalted Hash Reveal -->
+            <section class="concept-block" id="salted-hashing" data-salt-compare>
+              <div class="stack-sm">
+                <h2>02. Plain Hashing vs. Salted Key Derivation</h2>
+                <p>
+                  Reveal what happens when two separate user accounts pick the exact same
+                  password. Plain SHA-256 exposes matching accounts immediately; unique random
+                  salts plus slow PBKDF2 produce completely unrelated outputs.
+                </p>
+              </div>
+
+              <div class="plate plate-ticks stack-md">
+                <div class="reveal-input-row" style="margin-bottom:0;">
+                  <div class="field-group">
+                    <label class="field-label" for="salt-demo-input">Shared sample password for Account A and Account B</label>
+                    <input class="text-input" id="salt-demo-input" type="text" value="CampusLibrary2026" autocomplete="off" spellcheck="false" />
+                  </div>
+                  <div class="btn-group">
+                    <button class="btn btn-primary" type="button" data-salt-reveal>Reveal Comparison</button>
+                    <button class="btn btn-secondary" type="button" data-salt-reset>Hide</button>
+                  </div>
+                </div>
+
+                <div class="compare-grid">
+                  <div class="compare-col">
+                    <h3>Unsalted SHA-256 (Weak Pattern)</h3>
+                    <p class="meta-line">Fast digest &middot; Identical output leaks shared passwords</p>
+                    <div class="stack-sm">
+                      <div>
+                        <span class="field-hint">Account A digest</span>
+                        <code class="mono-block tabular" id="plain-hash-a">Hidden — click Reveal Comparison</code>
+                      </div>
+                      <div>
+                        <span class="field-hint">Account B digest</span>
+                        <code class="mono-block tabular" id="plain-hash-b">Hidden — click Reveal Comparison</code>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="compare-col">
+                    <h3>Salted PBKDF2-SHA256 (Vault Standard)</h3>
+                    <p class="meta-line">Slow rounds &middot; Unique salt produces distinct keys</p>
+                    <div class="stack-sm">
+                      <div>
+                        <span class="field-hint" id="salt-val-a">Pending unique salt</span>
+                        <code class="mono-block tabular" id="salted-hash-a">Hidden — click Reveal Comparison</code>
+                      </div>
+                      <div>
+                        <span class="field-hint" id="salt-val-b">Pending unique salt</span>
+                        <code class="mono-block tabular" id="salted-hash-b">Hidden — click Reveal Comparison</code>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Section 3: Passkey vs SMS OTP Step Reveal -->
+            <section class="concept-block" id="auth-flows" data-auth-steps>
+              <div class="stack-sm">
+                <h2>03. Phishing-Resistant Sign-In Reveals</h2>
+                <p>
+                  Compare how a hardware-backed passkey verifies a login against a traditional
+                  6-digit SMS code. Toggle modes and step forward to see where fake websites
+                  get blocked.
+                </p>
+              </div>
+
+              <div class="plate">
+                <div class="reveal-controls">
+                  <div class="segmented" role="group" aria-label="Authentication method">
+                    <button type="button" data-auth-mode="passkey" aria-pressed="true">Passkey Flow</button>
+                    <button type="button" data-auth-mode="sms" aria-pressed="false">SMS Code Flow</button>
+                  </div>
+                  <div class="btn-group">
+                    <button class="btn btn-primary" type="button" data-auth-next>Reveal Next Step</button>
+                    <button class="btn btn-secondary" type="button" data-auth-reset>Reset</button>
+                  </div>
+                </div>
+
+                <div class="step-track">
+                  <div class="enc-step is-revealed">
+                    <button class="enc-step-trigger" type="button" aria-expanded="true">
+                      <span class="enc-step-index tabular">01</span>
+                      <span class="enc-step-heading">
+                        <span class="enc-step-title">01. Step</span>
+                        <span class="enc-step-sub">Loading</span>
+                      </span>
+                      <span class="enc-step-state">Revealed</span>
+                    </button>
+                    <div class="enc-step-body">
+                      <p class="enc-note"></p>
+                    </div>
+                  </div>
+                  <div class="enc-step">
+                    <button class="enc-step-trigger" type="button" aria-expanded="false">
+                      <span class="enc-step-index tabular">02</span>
+                      <span class="enc-step-heading">
+                        <span class="enc-step-title">02. Step</span>
+                        <span class="enc-step-sub">Loading</span>
+                      </span>
+                      <span class="enc-step-state">Hidden</span>
+                    </button>
+                    <div class="enc-step-body" hidden>
+                      <p class="enc-note"></p>
+                    </div>
+                  </div>
+                  <div class="enc-step">
+                    <button class="enc-step-trigger" type="button" aria-expanded="false">
+                      <span class="enc-step-index tabular">03</span>
+                      <span class="enc-step-heading">
+                        <span class="enc-step-title">03. Step</span>
+                        <span class="enc-step-sub">Loading</span>
+                      </span>
+                      <span class="enc-step-state">Hidden</span>
+                    </button>
+                    <div class="enc-step-body" hidden>
+                      <p class="enc-note"></p>
+                    </div>
+                  </div>
+                  <div class="enc-step">
+                    <button class="enc-step-trigger" type="button" aria-expanded="false">
+                      <span class="enc-step-index tabular">04</span>
+                      <span class="enc-step-heading">
+                        <span class="enc-step-title">04. Step</span>
+                        <span class="enc-step-sub">Loading</span>
+                      </span>
+                      <span class="enc-step-state">Hidden</span>
+                    </button>
+                    <div class="enc-step-body" hidden>
+                      <p class="enc-note"></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Section 4: Threat Table -->
+            <section class="concept-block" id="threat-matrix">
+              <div class="stack-sm">
+                <h2>04. Common Threats &amp; Vault Defenses</h2>
+                <p>
+                  No single control stops every attack. Understanding which threat each defense
+                  handles helps you focus effort where risk is highest.
+                </p>
+              </div>
+
+              <div class="threat-table-wrap">
+                <table class="threat-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Threat</th>
+                      <th scope="col">How It Works</th>
+                      <th scope="col">Primary Defense</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Credential Stuffing</strong></td>
+                      <td>Attackers replay leaked email/password pairs across hundreds of other sites.</td>
+                      <td>Unique random password per account stored in a password vault.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Phishing Site</strong></td>
+                      <td>A lookalike web page tricks you into typing your login and one-time code.</td>
+                      <td>Domain-locked autofill and phishing-resistant passkeys.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Offline Brute Force</strong></td>
+                      <td>Stolen password hashes are tested rapidly on high-speed GPU hardware.</td>
+                      <td>Long passphrases (60+ bits entropy) paired with slow salted KDFs.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>SIM Swapping</strong></td>
+                      <td>An attacker hijacks your phone number to intercept SMS verification texts.</td>
+                      <td>Authenticator app (TOTP) or hardware security key instead of SMS.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Device Loss</strong></td>
+                      <td>Someone gains physical access to an unlocked phone or borrowed laptop.</td>
+                      <td>Short screen auto-lock, full-disk encryption, and quick vault relock.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- Section 5: Plain-Language Glossary -->
+            <section class="concept-block" id="glossary">
+              <div class="stack-sm">
+                <h2>05. Plain-Language Glossary</h2>
+                <p>Select any term below to expand a short, jargon-free definition.</p>
+              </div>
+
+              <div class="glossary-list">
+                <details class="glossary-item">
+                  <summary>Entropy (measured in bits)</summary>
+                  <div class="glossary-body">
+                    A measure of how unpredictable a password is. Every extra bit doubles the
+                    number of guesses an attacker must attempt. Length multiplies entropy faster
+                    than memorizing awkward symbols.
+                  </div>
+                </details>
+                <details class="glossary-item">
+                  <summary>Salt</summary>
+                  <div class="glossary-body">
+                    A unique random string mixed into a password before hashing or key derivation.
+                    It ensures identical passwords produce different outputs and defeats precomputed
+                    lookup tables.
+                  </div>
+                </details>
+                <details class="glossary-item">
+                  <summary>Nonce / Initialization Vector (IV)</summary>
+                  <div class="glossary-body">
+                    A fresh random value used once per encryption event. Re-encrypting the same
+                    record with a new nonce hides whether the underlying secret changed.
+                  </div>
+                </details>
+                <details class="glossary-item">
+                  <summary>Key Derivation Function (KDF)</summary>
+                  <div class="glossary-body">
+                    An intentionally slow mathematical process (such as PBKDF2, scrypt, or Argon2)
+                    that converts a human-memorable passphrase into a strong fixed-length encryption key.
+                  </div>
+                </details>
+                <details class="glossary-item">
+                  <summary>AES-256-GCM</summary>
+                  <div class="glossary-body">
+                    An authenticated encryption standard. It simultaneously scrambles data so outsiders
+                    cannot read it and attaches an integrity tag so tampering is detected immediately.
+                  </div>
+                </details>
+                <details class="glossary-item">
+                  <summary>Zero-Knowledge Encryption</summary>
+                  <div class="glossary-body">
+                    A design where encryption and decryption happen strictly on your own devices.
+                    The service hosting the synced backup cannot inspect your saved secrets.
+                  </div>
+                </details>
+                <details class="glossary-item">
+                  <summary>Recovery Key / Emergency Sheet</summary>
+                  <div class="glossary-body">
+                    A printed or offline copy of your vault master details stored safely away from
+                    your daily device, protecting you from permanent lockout if you forget a passphrase.
+                  </div>
+                </details>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-credits" aria-label="Joint project credits">
+          <div class="footer-credit-item">CMR School, Kundapally</div>
+          <div class="credit-divider" aria-hidden="true"></div>
+          <div class="footer-credit-item">Powered by <a href="https://oroindia.com" rel="noopener noreferrer">Oroindia.com</a></div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>Cyber Privacy &amp; Password Vault Guide &middot; All tools run locally in your browser</span>
+          <nav class="footer-links" aria-label="Footer">
+            <a href="./index.html">Overview</a>
+            <a href="./audit.html">Password Audit</a>
+            <a href="./concepts.html">Concepts</a>
+            <a href="./about.html">About</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

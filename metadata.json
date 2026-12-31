@@ -1,0 +1,6 @@
+{
+  "name": "Cyber Privacy & Password Vault Guide",
+  "description": "A multi-page static guide to cyber privacy, password auditing, zero-knowledge vaults, and interactive encryption-step reveals. Credited equally to CMR School, Kundapally and Oroindia.com.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

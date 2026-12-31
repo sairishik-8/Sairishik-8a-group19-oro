@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About &middot; Cyber Privacy &amp; Password Vault Guide</title>
+    <meta name="description" content="Project overview, equal partner credits to CMR School, Kundapally and Oroindia.com, offline privacy pledge, and static file structure." />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-mark" href="./index.html">Vault &amp; Privacy Guide</a>
+
+        <nav class="site-nav" aria-label="Primary">
+          <a class="nav-link" href="./index.html">Overview</a>
+          <a class="nav-link" href="./audit.html">Password Audit</a>
+          <a class="nav-link" href="./concepts.html">Concepts</a>
+          <a class="nav-link" href="./about.html" aria-current="page">About</a>
+        </nav>
+
+        <div class="header-action">
+          <a class="btn btn-primary" href="./audit.html">Run Audit</a>
+        </div>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          data-menu-toggle
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          Menu
+        </button>
+      </div>
+
+      <nav class="mobile-nav" id="mobile-menu" aria-label="Mobile" data-mobile-nav>
+        <a class="nav-link" href="./index.html">Overview</a>
+        <a class="nav-link" href="./audit.html">Password Audit</a>
+        <a class="nav-link" href="./concepts.html">Concepts</a>
+        <a class="nav-link" href="./about.html" aria-current="page">About</a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="page-header">
+        <div class="container page-header-inner">
+          <p class="kicker">About This Guide</p>
+          <h1>Built to make everyday digital privacy practical and transparent.</h1>
+          <p class="lead">
+            The Cyber Privacy &amp; Password Vault Guide turns password security from vague rules
+            into clear, hands-on demonstrations students and families can inspect directly in
+            a standard web browser.
+          </p>
+        </div>
+      </section>
+
+      <!-- Equal-Prominence Joint Attribution Section -->
+      <section class="section">
+        <div class="container stack-md">
+          <div class="section-head" style="margin-bottom:8px;">
+            <div class="section-head-copy">
+              <p class="kicker">Joint Project Attribution</p>
+              <h2>Created equally by</h2>
+            </div>
+          </div>
+
+          <div class="partner-grid">
+            <article class="partner-card plate-ticks">
+              <h3 class="partner-title">CMR School, Kundapally</h3>
+              <p>
+                Educational initiative, student cyber-hygiene curriculum direction, classroom
+                review, and learning clarity for the Cyber Privacy &amp; Password Vault Guide.
+              </p>
+              <span class="meta-line">Equal Project Partner</span>
+            </article>
+
+            <article class="partner-card plate-ticks">
+              <h3 class="partner-title">Powered by <a href="https://oroindia.com" rel="noopener noreferrer">Oroindia.com</a></h3>
+              <p>
+                Technical enablement, learning platform support, and collaborative stewardship
+                bringing interactive static web tools directly to students and educators.
+              </p>
+              <span class="meta-line">Equal Project Partner</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Principles -->
+      <section class="section section-divider">
+        <div class="container stack-md">
+          <h2>Guiding principles</h2>
+          <div class="principles-grid">
+            <div class="principle-item">
+              <h3>01. Local-first privacy</h3>
+              <p>
+                Password auditing, passphrase generation, and encryption-step reveals run purely
+                on your device using native browser APIs. Nothing you type leaves the page.
+              </p>
+            </div>
+            <div class="principle-item">
+              <h3>02. Honest visual clarity</h3>
+              <p>
+                Instead of scare tactics or complex dashboards, each page explains one concrete
+                mechanism—salt, key stretching, nonce, and zero-knowledge storage—at a calm pace.
+              </p>
+            </div>
+            <div class="principle-item">
+              <h3>03. Habits over memorization</h3>
+              <p>
+                Real safety comes from unique passwords, a trusted vault, phishing-resistant
+                sign-in, and offline recovery codes—not forcing humans to remember unreadable strings.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Privacy Pledge -->
+      <section class="section section-divider">
+        <div class="container stack-md">
+          <div class="section-head" style="margin-bottom:4px;">
+            <div class="section-head-copy">
+              <p class="kicker">Privacy Statement</p>
+              <h2>What this website does and does not do</h2>
+            </div>
+          </div>
+
+          <ul class="pledge-list">
+            <li>
+              <span class="pledge-key">Network uploads</span>
+              <span>Zero. Tested passwords and sample phrases never leave browser memory.</span>
+            </li>
+            <li>
+              <span class="pledge-key">Analytics &amp; trackers</span>
+              <span>Zero cookies, zero advertising scripts, zero third-party telemetry beacons.</span>
+            </li>
+            <li>
+              <span class="pledge-key">Local storage</span>
+              <span>Used only to remember which items you ticked on the Vault Readiness Checklist on <code>audit.html</code>. You can reset it anytime.</span>
+            </li>
+            <li>
+              <span class="pledge-key">External dependencies</span>
+              <span>None. All markup, styles, graphics, and JavaScript live inside six portable static files.</span>
+            </li>
+            <li>
+              <span class="pledge-key">Safe practice reminder</span>
+              <span>Always experiment with made-up sample phrases rather than real banking, email, or school account passwords.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Static File Map -->
+      <section class="section section-divider">
+        <div class="container stack-md">
+          <div class="section-head" style="margin-bottom:4px;">
+            <div class="section-head-copy">
+              <p class="kicker">Portable Structure</p>
+              <h2>Six self-contained static files</h2>
+              <p>
+                Every page uses plain relative links so the entire guide works offline, from a
+                classroom USB drive, or on any static web host with no build step required.
+              </p>
+            </div>
+          </div>
+
+          <div class="file-map">
+            <a class="file-row" href="./index.html">
+              <span class="file-name">index.html</span>
+              <span class="file-role">Overview, local vault schematic, and live 5-step encryption reveal.</span>
+            </a>
+            <a class="file-row" href="./audit.html">
+              <span class="file-name">audit.html</span>
+              <span class="file-role">Local strength auditor, passphrase builder, and readiness checklist.</span>
+            </a>
+            <a class="file-row" href="./concepts.html">
+              <span class="file-name">concepts.html</span>
+              <span class="file-role">Zero-knowledge flow, salted hashing compare, passkeys, threats, and glossary.</span>
+            </a>
+            <a class="file-row" href="./about.html">
+              <span class="file-name">about.html</span>
+              <span class="file-role">Mission, equal joint attribution, privacy statement, and file map.</span>
+            </a>
+            <div class="file-row">
+              <span class="file-name">style.css</span>
+              <span class="file-role">Shared security-minimal layout rules and responsive styling.</span>
+            </div>
+            <div class="file-row">
+              <span class="file-name">script.js</span>
+              <span class="file-role">Vanilla browser logic for Web Crypto reveals, auditing, and generation.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-credits" aria-label="Joint project credits">
+          <div class="footer-credit-item">CMR School, Kundapally</div>
+          <div class="credit-divider" aria-hidden="true"></div>
+          <div class="footer-credit-item">Powered by <a href="https://oroindia.com" rel="noopener noreferrer">Oroindia.com</a></div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>Cyber Privacy &amp; Password Vault Guide &middot; All tools run locally in your browser</span>
+          <nav class="footer-links" aria-label="Footer">
+            <a href="./index.html">Overview</a>
+            <a href="./audit.html">Password Audit</a>
+            <a href="./concepts.html">Concepts</a>
+            <a href="./about.html">About</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
